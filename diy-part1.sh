@@ -10,7 +10,7 @@
 # See /LICENSE for more information.
 #
 git clone https://github.com/sirpdboy/luci-app-ddns-go.git package/ddns-go
-git clone -b 1.3.2 --single-branch https://github.com/huladabang/luci-theme-maofan.git package/luci-theme-maofan
-git clone -b 1.3.2 --single-branch https://github.com/huladabang/luci-theme-maofan.git package/luci-app-maofan
-git clone -b 1.3.2 --single-branch https://github.com/huladabang/luci-theme-maofan.git package/maofan-data
-git clone -b 1.3.2 --single-branch https://github.com/huladabang/luci-theme-maofan.git package/maofan-stun
+git clone -b v1.3.2 --single-branch https://github.com/huladabang/luci-theme-maofan.git package/luci-theme-maofan
+git clone -b v1.3.2 --single-branch https://github.com/huladabang/luci-theme-maofan.git package/luci-app-maofan
+git clone -b v1.3.2 --single-branch https://github.com/huladabang/luci-theme-maofan.git package/maofan-data
+git clone -b v1.3.2 --single-branch https://github.com/huladabang/luci-theme-maofan.git package/maofan-stun
