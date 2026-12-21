@@ -15,10 +15,16 @@ sed -i 's/192.168.1.1/192.168.31.1/g' package/base-files/files/bin/config_genera
 
 # Modify default theme
 #sed -i 's/luci-theme-bootstrap/luci-theme-Maofan/g' feeds/luci/collections/luci/Makefile
-sed -i '/set luci.main.mediaurlbase/d' feeds/luci/themes/luci-theme-bootstrap/root/etc/uci-defaults/30_luci-theme-bootstrap
-# ===== 默认主题锁定 maofan =====
-sed -i "s|option mediaurlbase '.*'|option mediaurlbase '/luci-static/maofan'|g" \
-  feeds/luci/modules/luci-base/root/etc/config/luci
+# 设置 MaoFan 为默认主题
+cat > package/base-files/files/etc/uci-defaults/99-default-maofan-theme << 'EOF'
+#!/bin/sh
+# 设置默认主题为 maofan
+uci set luci.main.theme='maofan'
+# 设置静态资源路径（请根据 MaoFan 主题实际的 htdocs 目录名称进行核对）
+uci set luci.main.mediaurlbase='/luci-static/maofan'
+uci commit luci
+exit 0
+EOF
 
 # Modify hostname
 #sed -i 's/ImmortalWrt/FastRhino/g' package/base-files/files/bin/config_generate
